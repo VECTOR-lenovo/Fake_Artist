@@ -163,7 +163,7 @@ export function LandingScreen({ onCreateRoom, onJoinRoom }: LandingScreenProps) 
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-fuchsia-400" />
-                240+ Curated Prompts
+                500 Curated Prompts
               </span>
             </div>
           </motion.div>

@@ -9,7 +9,7 @@ Every round, all Real Artists privately receive the same secret drawing word whi
 ## Features
 
 - **Private 6-Character Room Codes & Invite Links**: Host private studios with one-click shareable `?room=ABCDEF` invitation URLs.
-- **Customizable Match Rules**: Configure max players (3–10), drawing time per turn, discussion & voting time, total rounds, and word categories (`Animals`, `Food`, `Objects`, `Places`, `Movies`, `Sports`, `Random` — 240+ built-in prompts).
+- **Customizable Match Rules**: Configure max players (3–10), drawing time per turn, discussion & voting time, total rounds, and word categories (`Animals`, `Food`, `Objects`, `Places`, `Movies`, `Sports`, `Random` — 500 built-in prompts).
 - **Zero-Trust Secret Word & Role Security**:
   - Secret words, Fake Artist assignments, unrevealed votes, and player session tokens live in private PostgreSQL tables with **Row Level Security enabled** and all direct client privileges revoked.
   - All mutations and role lookups execute through server-authoritative `SECURITY DEFINER` PostgreSQL RPC functions (`supabase/migrations/001_fake_artist_schema.sql`).
@@ -69,8 +69,8 @@ VITE_SUPABASE_ANON_KEY=your-public-anon-or-publishable-key
 
 1. Create a new project at [https://supabase.com/dashboard](https://supabase.com/dashboard).
 2. Open **SQL Editor** -> **New Query** in your Supabase Dashboard.
-3. Paste the entire contents of [`supabase/migrations/001_fake_artist_schema.sql`](./supabase/migrations/001_fake_artist_schema.sql) and click **Run**.
-   - This creates all public & private tables, seeds 240+ secret words, configures Row Level Security policies, enables `supabase_realtime` publication on `rooms`, `players`, `strokes`, and `chat_messages`, and installs all 17 server-authoritative game RPCs.
+3. Paste the contents of [`supabase/migrations/001_fake_artist_schema.sql`](./supabase/migrations/001_fake_artist_schema.sql) and [`supabase/migrations/002_expand_word_bank_500.sql`](./supabase/migrations/002_expand_word_bank_500.sql) and click **Run**.
+   - This creates all public & private tables, seeds 500 unique secret words, configures Row Level Security policies, enables `supabase_realtime` publication on `rooms`, `players`, `strokes`, and `chat_messages`, and installs all 17 server-authoritative game RPCs.
 4. *(Optional)* Under **Authentication -> Providers**, you may enable **Anonymous Sign-Ins**; the schema works seamlessly both with and without Anonymous Auth enabled thanks to server-verified `player_credentials` tokens.
 5. Navigate to **Project Settings -> API** and copy:
    - **Project URL** -> `VITE_SUPABASE_URL`

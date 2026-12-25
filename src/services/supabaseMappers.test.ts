@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeSecretWord, pickSecretWord } from '../data/words';
+import { normalizeSecretWord, pickSecretWord, WORD_BANK } from '../data/words';
 import { formatRpcError } from './multiplayerClient';
 import { mapDbPlayer, mapDbRoom, mapDbStroke } from './supabaseMappers';
 
@@ -73,7 +73,11 @@ describe('Supabase DB Mappers & Word Helpers', () => {
     );
   });
 
-  it('picks non-repeating words from the built-in word bank', () => {
+  it('picks non-repeating words from the built-in 500-word bank with zero duplicates', () => {
+    const allWords = Object.values(WORD_BANK).flat();
+    expect(allWords).toHaveLength(500);
+    expect(new Set(allWords.map((w) => w.toLowerCase())).size).toBe(500);
+
     const picked = new Set<string>();
     for (let i = 0; i < 15; i++) {
       const { word } = pickSecretWord('Objects', Array.from(picked));
