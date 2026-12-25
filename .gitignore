@@ -1,0 +1,43 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Build artifacts
+dist
+dist-ssr
+build
+*.local
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Testing
+coverage
+playwright-report
+test-results
+blob-report
+playwright/.cache
+
+# Vercel & Supabase local state
+.vercel
+supabase/.temp
+supabase/.branches
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
