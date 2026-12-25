@@ -21,6 +21,7 @@ interface SharedCanvasProps {
   activeSize?: number;
   currentPlayerId?: string;
   roundNumber?: number;
+  turnIndex?: number;
   onCommitStroke?: (stroke: {
     tool: DrawingTool;
     color: string;
@@ -95,6 +96,7 @@ export function SharedCanvas({
   activeSize = 7,
   currentPlayerId = '',
   roundNumber = 1,
+  turnIndex = 0,
   onCommitStroke,
   onBroadcastLiveStroke,
   className = '',
@@ -329,6 +331,7 @@ export function SharedCanvas({
         data-testid="drawing-canvas"
         data-can-draw={canDraw ? 'true' : 'false'}
         data-stroke-count={strokes.length}
+        data-turn-index={turnIndex}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={finalizeDraftStroke}

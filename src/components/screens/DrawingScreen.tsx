@@ -190,6 +190,7 @@ export function DrawingScreen({
               activeSize={size}
               currentPlayerId={currentPlayerId}
               roundNumber={room.currentRound}
+              turnIndex={room.currentTurnIndex}
               onCommitStroke={onCommitStroke}
               onBroadcastLiveStroke={onBroadcastLiveStroke}
             />
