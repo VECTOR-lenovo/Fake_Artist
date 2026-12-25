@@ -81,6 +81,7 @@ CREATE TABLE IF NOT EXISTS public.strokes (
 );
 
 CREATE INDEX IF NOT EXISTS idx_strokes_room_round ON public.strokes(room_id, round_number);
+CREATE INDEX IF NOT EXISTS idx_strokes_player_id ON public.strokes(player_id);
 
 CREATE TABLE IF NOT EXISTS public.chat_messages (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -93,6 +94,7 @@ CREATE TABLE IF NOT EXISTS public.chat_messages (
 );
 
 CREATE INDEX IF NOT EXISTS idx_chat_room_id ON public.chat_messages(room_id);
+CREATE INDEX IF NOT EXISTS idx_chat_player_id ON public.chat_messages(player_id);
 
 -- ----------------------------------------------------------------------------
 -- 2. PRIVATE SERVER-ONLY TABLES (Zero Client Access!)
@@ -137,6 +139,10 @@ CREATE TABLE IF NOT EXISTS public.word_bank (
   word text NOT NULL,
   UNIQUE (category, word)
 );
+
+CREATE INDEX IF NOT EXISTS idx_round_secrets_fake_id ON public.round_secrets(fake_artist_player_id);
+CREATE INDEX IF NOT EXISTS idx_round_votes_voter_id ON public.round_votes(voter_id);
+CREATE INDEX IF NOT EXISTS idx_round_votes_accused_id ON public.round_votes(accused_id);
 
 -- ----------------------------------------------------------------------------
 -- 3. ROW LEVEL SECURITY & PRIVILEGE HARDENING
@@ -324,6 +330,7 @@ CREATE OR REPLACE FUNCTION public.fa_normalize_word(p_input text)
 RETURNS text
 LANGUAGE sql
 IMMUTABLE
+SET search_path = public
 AS $$
   SELECT lower(regexp_replace(trim(coalesce(p_input, '')), '[^a-zA-Z0-9]+', ' ', 'g'));
 $$;
